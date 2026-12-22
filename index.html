@@ -42,17 +42,21 @@ h1 .red{color:#ff4655}
  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
 #people{position:absolute;left:0;right:0;bottom:6px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 8px;z-index:2}
 .person{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;padding:2px;min-height:0}
-.person .face{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
- font-family:"DotGothic16",monospace;font-size:20px;color:#fff;border:3px solid rgba(255,255,255,.85);
- box-shadow:0 4px 10px rgba(0,0,0,.6)}
+.person .portrait{width:56px;height:56px;border-radius:12px;overflow:hidden;border:3px solid rgba(255,255,255,.85);
+ box-shadow:0 4px 10px rgba(0,0,0,.6);background:#171636}
+.person .portrait svg{width:100%;height:100%;display:block}
 .person .pname{font-size:11px;font-weight:900;background:rgba(5,5,20,.82);padding:1px 7px;border-radius:999px;color:#fff}
-.person:active .face{transform:scale(.92)}
+.person:active .portrait{transform:scale(.92)}
 #textwin{margin-top:8px;background:#0b0a1f;border:3px solid #e8e2cf;border-radius:12px;padding:26px 14px 14px;
  min-height:118px;position:relative;cursor:pointer;box-shadow:0 0 0 3px #070812}
 #nameplate{position:absolute;top:-13px;left:12px;background:#f5a400;color:#1a1206;font-weight:900;font-size:14px;
  padding:3px 14px;border-radius:6px;letter-spacing:.08em}
 #nameplate:empty{display:none}
-#text{font-size:17px;line-height:1.75;min-height:60px;white-space:pre-wrap}
+#textRow{display:flex;gap:12px;align-items:flex-start}
+#speakerFace{flex:none;width:64px;height:64px;border-radius:10px;overflow:hidden;border:2px solid #3a3766;background:#171636}
+#speakerFace:empty{display:none}
+#speakerFace svg{width:100%;height:100%;display:block}
+#text{flex:1;font-size:17px;line-height:1.75;min-height:60px;white-space:pre-wrap}
 #nextMark{position:absolute;right:14px;bottom:8px;color:#f5a400;animation:bob .7s infinite alternate;font-size:14px}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(4px)}}
 #commands{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
@@ -62,11 +66,13 @@ h1 .red{color:#ff4655}
 .cmd.hot{border-color:#ff4655;color:#ffb3ba;box-shadow:0 0 12px rgba(255,70,85,.35)}
 #submenu{margin-top:10px;background:#12112a;border:2px solid #3a3766;border-radius:12px;padding:10px}
 #submenu h3{margin:2px 2px 9px;font-size:14px;color:#ffd98a}
-.sub-btn{display:block;width:100%;text-align:left;background:#1c1a42;color:#f2ead8;border:1px solid #45427a;
+.sub-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#1c1a42;color:#f2ead8;border:1px solid #45427a;
  border-radius:9px;padding:12px 13px;font-size:16px;font-weight:700;margin-bottom:7px;line-height:1.45}
 .sub-btn small{display:block;font-size:12px;color:#a49ed0;font-weight:500;margin-top:2px}
 .sub-btn:active{background:#2a2766}
-.sub-btn.cancel{background:none;border-color:#33315e;color:#a49ed0;text-align:center}
+.sub-btn.cancel{background:none;border-color:#33315e;color:#a49ed0;justify-content:center}
+.sub-face{flex:none;width:36px;height:36px;border-radius:8px;overflow:hidden;background:#171636}
+.sub-face svg{width:100%;height:100%;display:block}
 /* overlay */
 #overlay{position:fixed;inset:0;background:rgba(3,3,12,.86);z-index:50;display:flex;align-items:flex-end;justify-content:center}
 #overlay[hidden]{display:none}
@@ -82,15 +88,16 @@ h1 .red{color:#ff4655}
 .ev-card b{color:#ffd98a}
 .ev-card p{margin:4px 0 0;font-size:13.5px;color:#cfc9ee}
 .p-row{display:flex;gap:10px;border-bottom:1px solid #26245a;padding:9px 2px;align-items:flex-start}
-.p-row .face{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
- font-family:"DotGothic16",monospace;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.p-row .portrait{width:48px;height:48px;border-radius:10px;overflow:hidden;flex:none;background:#171636;
+ border:2px solid rgba(255,255,255,.7)}
+.p-row .portrait svg{width:100%;height:100%;display:block}
 .p-row p{margin:2px 0 0;font-size:13px;color:#b9b3d9}
 .dead{color:#ff7a86;font-weight:900;font-size:12px}
 .log-line{margin-bottom:9px}
 .log-line b{color:#f5a400}
 .end-stats{text-align:center;font-size:16px;line-height:2}
 .end-stats .big{font-family:"DotGothic16",monospace;font-size:34px;color:#ffd98a}
-@media (min-width:700px){#text{font-size:18px}.person .face{width:60px;height:60px}}
+@media (min-width:700px){#text{font-size:18px}.person .portrait{width:64px;height:64px}#speakerFace{width:76px;height:76px}}
 @media (prefers-reduced-motion:reduce){#nextMark{animation:none}}
 </style>
 </head>
@@ -99,12 +106,12 @@ h1 .red{color:#ff4655}
  <section id="title">
   <span class="t-sign">所 沢</span>
   <h1>松屋所沢店<br><span class="red">連続殺人事件</span></h1>
-  <p class="t-sub">牛めしとクラブと、消えた仲間たち。<br>所沢の夜を駆け回って事件を追う<br>コマンド選択式・推理アドベンチャー。</p>
+  <p class="t-sub">牛めしとMANIAC LOVEと、消えた仲間たち。<br>所沢の夜を駆け回って事件を追う<br>コマンド選択式・推理アドベンチャー。</p>
   <button class="t-btn primary" id="btnNew">はじめから</button>
   <button class="t-btn" id="btnContinue">つづきから</button>
   <button class="t-btn" id="btnHow">あそびかた</button>
   <button class="t-btn" id="btnSoundTest">音テスト</button>
-  <p class="t-small">セーブは自動。つづきからは同じ場所で開いた時だけ使えます。<br>詰まったら「ヒント」を押してね。</p>
+  <p class="t-small">セーブは自動で、操作のたびに保存されます。セーブは開いた場所（URL）ごとに別々に残ります。<br>詰まったら「ヒント」を押してね。</p>
  </section>
 
  <section id="game" hidden>
@@ -116,7 +123,7 @@ h1 .red{color:#ff4655}
   </header>
   <div id="objective"></div>
   <div id="scene"><div id="sceneArt"></div><div id="people"></div></div>
-  <div id="textwin"><div id="nameplate"></div><div id="text"></div><div id="nextMark">▼</div></div>
+  <div id="textwin"><div id="nameplate"></div><div id="textRow"><div id="speakerFace"></div><div id="text"></div></div><div id="nextMark">▼</div></div>
   <nav id="commands">
    <button class="cmd" data-cmd="talk">はなす</button>
    <button class="cmd" data-cmd="search">しらべる</button>
@@ -146,20 +153,19 @@ var CHARS={
  enami:{name:"エナミ",face:"エ",color:"#555f6e",desc:"人いじりがうまい。メタルとテクノが好き。クラブ好き。"},
  yatagawa:{name:"ヤタガワ",face:"ヤ",color:"#c22e3e",desc:"田舎から音楽をやりに出てきたが、遊び人になってる。クラバー。"},
  manju:{name:"マンジュウ",face:"マ",color:"#c98a2d",desc:"年長者で面倒見が良いが人見知り。渋谷系やアイドルが好き。クラブも好き。"},
- guru:{name:"グル",face:"グ",color:"#4d8f3a",desc:"あらゆる音楽に精通したヒッピー。DJで、レコード屋の店員でもある。"},
+ guru:{name:"グル",face:"グ",color:"#4d8f3a",desc:"あらゆる音楽に精通したヒッピー。DJで、WAVEの店員でもある。"},
  goto:{name:"ゴトウさん",face:"ゴ",color:"#e85d8a",desc:"可愛い子。カリスマに好かれているが、ゴトウさんはカリスマが嫌い。"},
  suzuki:{name:"スズキさん",face:"ス",color:"#5db8c9",desc:"ゴトウさんの友達の女の子。しっかり者。"},
- agoria:{name:"アゴリア",face:"ア",color:"#7a4fd8",desc:"女とクラブとドラッグが大好きだった。"},
- asaoka:{name:"アサオカ",face:"浅",color:"#8a7a5a",desc:"オタクで口が悪く、みんなに嫌われていた。"},
- hironai:{name:"ヒロナイ",face:"ヒ",color:"#22283d",desc:"半年前に辞めた元バイト。事件の夜、現場近くで目撃された謎の男。"}
+ agoria:{name:"アゴリア",face:"ア",color:"#7a4fd8",desc:"女とクラブとドラッグが大好き。事件の夜、裏口で襲われて行方不明になった。"},
+ asaoka:{name:"アサオカ",face:"浅",color:"#8a7a5a",desc:"オタクで口が悪く、みんなに嫌われていた。"}
 };
 var LOCS={
  matsuya:{name:"松屋所沢店",sign:"松屋",signColor:"#f5a400"},
  uraguchi:{name:"松屋の裏口",sign:"裏口",signColor:"#8a8fa8"},
  station:{name:"所沢駅",sign:"所沢駅",signColor:"#2e7fd8"},
- record:{name:"レコード屋「グルーヴ」",sign:"RECORDS",signColor:"#4d8f3a"},
- izakaya:{name:"居酒屋「とこ呑み」",sign:"居酒屋",signColor:"#e85d3a"},
- club:{name:"クラブ「NEON地下」",sign:"CLUB NEON",signColor:"#d83ad8"},
+ record:{name:"WAVE",sign:"WAVE",signColor:"#4d8f3a"},
+ izakaya:{name:"さくら食堂",sign:"さくら食堂",signColor:"#e85d3a"},
+ club:{name:"MANIAC LOVE",sign:"MANIAC LOVE",signColor:"#d83ad8"},
  asaokaHome:{name:"アサオカの部屋",sign:"アパート",signColor:"#8a7a5a"},
  manjuHome:{name:"マンジュウの家",sign:"マンジュウ宅",signColor:"#c98a2d"},
  yatagawaHome:{name:"ヤタガワの部屋",sign:"ヤタガワ宅",signColor:"#c22e3e"}
@@ -171,29 +177,29 @@ var LOC_UNLOCK={1:["matsuya","uraguchi","station","record","izakaya","club"],
  5:["club"]};
 var PEOPLE={
  1:{matsuya:["goto","suzuki","asaoka"],station:["mukai"],izakaya:["enami","manju"],record:["guru"],club:["yatagawa"]},
- 2:{matsuya:["goto","suzuki"],station:["hironai"],izakaya:["enami"],record:["guru"],club:["yatagawa"],manjuHome:["manju"]},
- 3:{matsuya:["goto"],station:["suzuki","hironai"],izakaya:["enami","manju"],record:["guru"],club:["yatagawa"]},
- 4:{matsuya:["goto","suzuki"],station:["hironai"],izakaya:["enami"],record:["guru"],club:["yatagawa"],manjuHome:["manju"]},
+ 2:{matsuya:["goto","suzuki"],station:["agoria"],izakaya:["enami"],record:["guru"],club:["yatagawa"],manjuHome:["manju"]},
+ 3:{matsuya:["goto"],station:["suzuki","agoria"],izakaya:["enami","manju"],record:["guru"],club:["yatagawa"]},
+ 4:{matsuya:["goto","suzuki"],station:["agoria"],izakaya:["enami"],record:["guru"],club:["yatagawa"],manjuHome:["manju"]},
  5:{club:["yatagawa"]}
 };
 var EVIDENCE={
- wristband:{name:"黒いリストバンド",desc:"裏口で見つけた、ちぎれたクラブのリストバンド。先週のイベントのものらしい。"},
+ wristband:{name:"黒いリストバンド",desc:"裏口で見つけた、ちぎれたMANIAC LOVEのリストバンド。先週のイベントのものらしい。"},
  shiftmemo:{name:"アゴリアのメモ",desc:"ロッカーにあった走り書き。「Yに3万返す。絶対に」。Yとは誰だ？"},
  usb:{name:"壊れたUSBメモリ",desc:"アサオカの部屋のフィギュアの台座に隠されていた。踏み潰された跡がある。"},
  diary:{name:"アサオカの日記",desc:"「Yの取引を見た。金になるかも」。最後のページは震えた字で途切れている。"},
- phone:{name:"ムカイガワの携帯",desc:"クラブ裏で見つけた。最後の写真はぼやけていて、誰かの背中だけが写っている。"},
+ phone:{name:"ムカイガワの携帯",desc:"MANIAC LOVEの裏で見つけた。最後の写真はぼやけていて、誰かの背中だけが写っている。"},
  voice:{name:"復元した音声",desc:"USBから復元。アサオカの声で「ヤタガワ、もう売るのやめろよ…」と録れている。"},
  mixcd:{name:"録音ミックスCD",desc:"事件の夜、ヤタガワのDJはこの録音が流れていただけ。彼は30分、ブースにいなかった。"},
- photo:{name:"ヒロナイの写真",desc:"事件の夜、裏口近くでアゴリアと向き合うヤタガワが写っている。時刻も記録されている。"},
+ photo:{name:"アゴリアの写真",desc:"事件の夜、アゴリアが裏口に仕掛けたカメラに写っていた、裏口に立つヤタガワの姿。時刻も記録されている。"},
  shoes:{name:"タレのついたスニーカー",desc:"ヤタガワの靴。靴底に裏口の排水溝の黒い汚れと、小さなガラス片が食い込んでいる。"},
- bag:{name:"ヤタガワのバッグ",desc:"クラブ倉庫に隠されていた。中には被害者たちの持ち物が入っていた。"}
+ bag:{name:"ヤタガワのバッグ",desc:"MANIAC LOVEの倉庫に隠されていた。中には被害者たちの持ち物が入っていた。"}
 };
 var CHAPTERS={
- 1:{title:"第一章 アゴリア",objective:"目的：アゴリアの最後の足取りを追え。店・裏口・仲間たちを当たろう。"},
- 2:{title:"第二章 アサオカ",objective:"目的：アサオカの部屋を調べ、マンジュウと謎の男ヒロナイの話を聞け。"},
+ 1:{title:"第一章 アゴリア",objective:"目的：襲われて消えたアゴリアの足取りを追え。店・裏口・仲間たちを当たろう。"},
+ 2:{title:"第二章 アサオカ",objective:"目的：アサオカの部屋を調べ、マンジュウの話を聞き、行方不明のアゴリアを追え。"},
  3:{title:"第三章 ムカイガワ",objective:"目的：ムカイガワの死の真相を追え。USBの中身と、ヤタガワのアリバイを崩せ。"},
- 4:{title:"第四章 ヒロナイ",objective:"目的：ヒロナイの真意を確かめ、決定的な証拠を揃えろ。"},
- 5:{title:"最終章 NEON地下",objective:"目的：ゴトウさんを助けろ。「犯人を指名」で犯人を追い詰めろ！"}
+ 4:{title:"第四章 アゴリア",objective:"目的：アゴリアの真意を確かめ、決定的な証拠を揃えろ。"},
+ 5:{title:"最終章 MANIAC LOVE",objective:"目的：ゴトウさんを助けろ。「犯人を指名」で犯人を追い詰めろ！"}
 };
 function L(who,text){return[who,text];}
 var K="カリスマ",NA="ナカジマ",TO="トザワ";
@@ -215,17 +221,17 @@ var OPENING=[
  L("マンジュウ","まあまあ、みんな仲良く……。ほら、賄いの牛めし作ったから食べな。"),
  L(TO,"マンジュウさん、神！　いただきます！"),
  L("グル","この店のBGM、今日は俺の選曲だ。フィッシュマンズから始めて、夜明けはダブで締める。"),
- L("ヤタガワ","グルさん、それ最高。今夜クラブで俺DJやるんで、みんな来てくださいよ。"),
+ L("ヤタガワ","グルさん、それ最高。今夜MANIAC LOVEで俺DJやるんで、みんな来てくださいよ。"),
  L("アゴリア","お、ヤタガワのDJか。俺も行く。……その前に、ちょっと話があるんだけどな。"),
  L("ヤタガワ","……話？　ああ、後でね。"),
  L("アサオカ","フン、クラブとか興味ねえし。俺は帰ってアニメの続き見るし。"),
  L("エナミ","アサオカ、お前はいつもそうだな。ま、無理に誘わねえよ。"),
- L("","その夜、アゴリアはクラブへ向かい、二度と戻らなかった。"),
- L("","翌朝。松屋の裏口で、アゴリアが冷たくなって見つかった。"),
+ L("","その夜、アゴリアはMANIAC LOVEへ向かい、戻らなかった。"),
+ L("","翌朝。松屋の裏口で、アゴリアが倒れているのが見つかった。意識はなく病院へ運ばれたが、翌日、姿を消した。"),
  L(K,"うそだろ……。昨日まで、ここで笑ってたのに……。"),
- L(NA,"兄貴……警察は「事故か、行き倒れか」って言ってますけど……。"),
+ L(NA,"兄貴……警察は「事故か、行き倒れか」って言ってますけど、行方不明って……。"),
  L(TO,"絶対おかしいですよ！　アゴリアさん、酒もそんなに飲んでなかったし！"),
- L(K,"よし。俺たちで調べるぞ、ナカジマ、トザワ。仲間が死んで、黙ってられるか！"),
+ L(K,"よし。俺たちで調べるぞ、ナカジマ、トザワ。仲間が襲われて、黙ってられるか！"),
  L("ゴトウさん","……カリスマが真面目な顔してる。……気をつけてよ、本当に。"),
  L(K,"ゴトウちゃん……！　今のは脈ありってことでいい？"),
  L("ゴトウさん","ない。捜査に集中しな。"),
@@ -236,22 +242,22 @@ var CH_INTRO={
     L(NA,"兄貴、鍵、開いてます……。"),
     L(K,"アサオカ！　いるのか！？　……アサオカ……？"),
     L("","アサオカは、部屋で冷たくなっていた。二人目の犠牲者だった。"),
-    L(TO,"うそだろ……。アゴリアさんの次はアサオカさん……？"),
+    L(TO,"うそだろ……。アゴリアさんが襲われて、今度はアサオカさんが……？"),
     L(K,"連続殺人だ。……絶対に、犯人を見つける。")],
  3:[L("","ムカイガワが「犯人を知ってる」と言い残した翌朝――。"),
-    L(NA,"兄貴！　ムカイガワさんが、クラブの裏で……！"),
+    L(NA,"兄貴！　ムカイガワさんが、MANIAC LOVEの裏で……！"),
     L(K,"三人目……。くそっ、間に合わなかった……！"),
     L(TO,"兄貴、泣いてる暇ないです。次が出る前に止めましょう！"),
     L(K,"ああ。手がかりは揃ってきた。今日こそ核心に迫るぞ。")],
- 4:[L("","ヒロナイから連絡があった。「話がある。所沢駅で待つ」と。"),
-    L(NA,"兄貴、罠かもしれませんよ。"),
+ 4:[L("","アゴリアから連絡があった。「話がある。所沢駅で待つ」と。"),
+    L(NA,"兄貴、アゴリアさん本当に生きてるんですかね。罠かもしれませんよ。"),
     L(K,"罠でも行く。あいつは事件の夜、現場にいた。それだけは確かだ。"),
     L(TO,"俺たちも付いてますから！　……たぶん役には立たないけど！")],
- 5:[L("","ゴトウさんからのSOS。「クラブの倉庫。ヤタガワが来た。助けて」。"),
+ 5:[L("","ゴトウさんからのSOS。「MANIAC LOVEの倉庫。ヤタガワが来た。助けて」。"),
     L(K,"ゴトウちゃん……！　行くぞ、二人とも！"),
     L(NA,"兄貴、証拠は揃ってます。あとは突きつけるだけです！"),
     L(TO,"ゴトウさん、絶対に助けましょう！"),
-    L("","クラブ「NEON地下」。重低音の向こうで、ヤタガワが待っていた。")]
+    L("","MANIAC LOVE。重低音の向こうで、ヤタガワが待っていた。")]
 };
 var CH_END={
  1:[L("","その夜。カリスマの携帯が鳴った。アサオカからだった。"),
@@ -261,7 +267,7 @@ var CH_END={
     L("","電話は、そこで切れた。"),
     L(NA,"兄貴……今の、ヤバくないですか。"),
     L(K,"アサオカの家に行くぞ。今すぐだ！")],
- 2:[L("","居酒屋「とこ呑み」。ムカイガワが、得意げにグラスを掲げた。"),
+ 2:[L("","さくら食堂。ムカイガワが、得意げにグラスを掲げた。"),
     L("ムカイガワ","ふふん、俺は知ってるぜ。犯人が誰か、な。"),
     L("エナミ","おい、冗談でもそういうこと言うなって。"),
     L("ムカイガワ","冗談じゃない。あいつは俺に金を払うしかないんだよ。明日、楽しみにしてな。"),
@@ -269,11 +275,11 @@ var CH_END={
     L("ムカイガワ","心配すんなって。俺はモテる男、死なない男さ。"),
     L("","その言葉が、彼の最後の自慢になった。")],
  3:[L("","その夜、知らない番号からメールが届いた。"),
-    L("","「ヒロナイだ。話がある。明日、所沢駅で待つ。――お前らも、気づき始めてるはずだ」"),
+    L("","「アゴリアだ。話がある。明日、所沢駅で待つ。――お前らも、気づき始めてるはずだ」"),
     L(NA,"兄貴、どうしますか。"),
     L(K,"行くしかないだろ。あいつが何者か、確かめる。")],
  4:[L("","その夜遅く。ゴトウさんから、短いメッセージが届いた。"),
-    L("ゴトウさん","カリスマ、クラブの倉庫にいる。ヤタガワが来た。助けて"),
+    L("ゴトウさん","カリスマ、MANIAC LOVEの倉庫にいる。ヤタガワが来た。助けて"),
     L(K,"……！　行くぞ、二人とも！　ゴトウちゃんが危ない！")]
 };
 /* 調査ノード：req=必須, gives=証拠, flag */
@@ -290,7 +296,7 @@ var NODES=[
  {id:"c1_uraguchi",ch:1,loc:"uraguchi",spot:"現場を調べる",req:true,gives:"wristband",lines:[
   L("","アゴリアが見つかった裏口。警察のテープはもう外されていた。"),
   L(NA,"兄貴、排水溝のところに何か引っかかってます！"),
-  L(K,"黒いリストバンド……ちぎれてる。クラブの入場用だな。"),
+  L(K,"黒いリストバンド……ちぎれてる。MANIAC LOVEの入場用だな。"),
   L(TO,"アゴリアさん、こんなの付けてましたっけ？"),
   L(K,"分からん。でも、ここで誰かともみ合った跡かもしれない。証拠として持っていくぞ。"),
   L("","【証拠】黒いリストバンドを手に入れた。")]},
@@ -307,13 +313,13 @@ var NODES=[
   L(K,"エナミ、お前アゴリアに「殺すぞ」ってメール送ってなかったか？"),
   L("エナミ","あれはネタだよネタ！　「俺のプリン食ったら殺すぞw」だ。プリンだぞ、プリン。"),
   L(TO,"プリンで殺意……エナミさんらしいです。"),
-  L("エナミ","あの夜、クラブでアゴリア見たよ。ヤタガワと裏口の方に行くのをな。その後は知らねえ。"),
+  L("エナミ","あの夜、MANIAC LOVEでアゴリア見たよ。ヤタガワと裏口の方に行くのをな。その後は知らねえ。"),
   L(K,"ヤタガワと二人で……。ありがとう、エナミ。"),
   L("エナミ","カリスマ、お前が真面目だと調子狂うな。……気をつけろよ。")]},
  {id:"c1_guru",ch:1,loc:"record",person:"guru",req:true,lines:[
   L("グル","やあカリスマ。今日はどんなレコードを探してるんだい。"),
   L(K,"グルさん、この黒いリストバンド、見覚えありますか？"),
-  L("グル","これは先週のクラブイベントのやつだね。配ってたのは……マンジュウだよ。受付を手伝ってた。"),
+  L("グル","これは先週のMANIAC LOVEのイベントのやつだね。配ってたのは……マンジュウだよ。受付を手伝ってた。"),
   L(NA,"マンジュウさんが！？"),
   L("グル","音楽は人を繋ぐけど、金と薬は人を壊す。アゴリアは、危ない橋を渡ってたみたいだね……。"),
   L(K,"マンジュウさんに話を聞かないとな。")]},
@@ -358,29 +364,29 @@ var NODES=[
   L(NA,"「Yの取引を見た。金になるかも。でも、怖い」……最後はここで途切れてます。"),
   L(K,"Y……アゴリアのメモにもあった。Yの「取引」を見たアサオカが、消された。"),
   L(TO,"取引って、やっぱり薬の……？"),
-  L(K,"ああ。誰かがクラブで薬を売ってて、それを知った人間が消されてる。"),
+  L(K,"ああ。誰かがMANIAC LOVEで薬を売ってて、それを知った人間が消されてる。"),
   L("","【証拠】アサオカの日記を手に入れた。")]},
  {id:"c2_manju",ch:2,loc:"manjuHome",person:"manju",req:true,lines:[
   L("マンジュウ","……カリスマ。ごめん、俺、嘘ついてた。"),
   L(K,"マンジュウさん……？"),
-  L("マンジュウ","アゴリアが死んだ夜、最後に電話をかけてきたのは俺なんだ。「助けて」って……。裏口に駆けつけたら、もう倒れてて。怖くて、逃げてしまった。"),
+  L("マンジュウ","アゴリアが襲われた夜、最後に電話をかけてきたのは俺なんだ。「助けて」って……。裏口に駆けつけたら、もう倒れてて。怖くて、逃げてしまった。"),
   L(NA,"マンジュウさん……。"),
   L("マンジュウ","リストバンドも、俺が受付で配ったやつだ。でも俺じゃない。信じてくれ……。"),
   L(K,"信じます。マンジュウさんが人を殺せるわけない。……でも、なんで逃げたんですか。"),
   L("マンジュウ","その場に、もう一人いた気がしたんだ。暗くて顔は見えなかったけど……。"),
   L(TO,"もう一人……犯人ですね！")]},
- {id:"c2_hironai",ch:2,loc:"station",person:"hironai",req:true,lines:[
+ {id:"c2_agoria",ch:2,loc:"station",person:"agoria",req:true,lines:[
   L("","所沢駅前。フードを被った男が、こちらを見ていた。"),
-  L(K,"おい、あんた……ヒロナイか？　半年前に辞めた……。"),
-  L("ヒロナイ","カリスマか。相変わらずドジそうだな。……事件を追ってるのか。"),
-  L(K,"あんたこそ、事件の夜、裏口近くにいたって聞いたぞ。"),
-  L("ヒロナイ","……今はまだ言えない。だが、お前らが本気なら、いずれ話す。"),
+  L(K,"おい、あんた……アゴリアか！？　生きてたのか！"),
+  L("アゴリア","カリスマか。相変わらずドジそうだな。……事件を追ってるのか。"),
+  L(K,"あんたこそ、なんで姿を消したんだ。事件の夜、裏口で何があった？"),
+  L("アゴリア","……今はまだ言えない。だが、お前らが本気なら、いずれ話す。"),
   L(NA,"兄貴、行っちゃいました……。"),
-  L(K,"怪しい。でも、逃げた感じじゃなかったな。")]},
+  L(K,"生きてた。でも、何か隠してる顔だったな。")]},
  {id:"c2_yatagawa",ch:2,loc:"club",person:"yatagawa",req:true,lines:[
   L("ヤタガワ","アサオカさんまで……。怖いですね、この街。"),
   L(K,"ヤタガワ、お前アサオカと何かあったか？"),
-  L("ヤタガワ","いえ、ほとんど話したこともないですよ。俺はあの夜もクラブでDJしてましたし。"),
+  L("ヤタガワ","いえ、ほとんど話したこともないですよ。俺はあの夜もMANIAC LOVEでDJしてましたし。"),
   L(TO,"兄貴、ヤタガワさん、やけに落ち着いてますね。"),
   L(K,"ああ。……落ち着きすぎてる。")]},
  {id:"c2_goto",ch:2,loc:"matsuya",person:"goto",lines:[
@@ -394,12 +400,12 @@ var NODES=[
   L(K,"エナミ、お前パソコン詳しいよな。壊れたUSBって、直せるか？"),
   L("エナミ","物によるな。持ってきてみろよ、見てやる。")]},
  {id:"c2_guru",ch:2,loc:"record",person:"guru",lines:[
-  L("グル","ヒロナイに会ったのかい。あの男は、弟を薬で亡くしてるんだ。"),
+  L("グル","アゴリアに会ったのかい。あの男は、弟を薬で亡くしてるんだ。"),
   L(K,"弟を……？"),
-  L("グル","それ以来、クラブの薬の流れを追ってるらしい。悪い男じゃないはずだよ。"),
+  L("グル","それ以来、MANIAC LOVEの薬の流れを追ってるらしい。女とクラブに溺れてるふりをして、潜ってたんだろうね。"),
   L(TO,"じゃあ、味方かもしれませんね！")]},
  /* ---- 第三章 ---- */
- {id:"c3_phone",ch:3,loc:"club",spot:"クラブの裏路地を調べる",req:true,gives:"phone",lines:[
+ {id:"c3_phone",ch:3,loc:"club",spot:"MANIAC LOVEの裏路地を調べる",req:true,gives:"phone",lines:[
   L("","ムカイガワが倒れていた裏路地。ゴミ箱の陰に、携帯が落ちていた。"),
   L(NA,"兄貴、ムカイガワさんの携帯です！　写真が開いたままになってます！"),
   L(K,"ぼやけてるけど、誰かの背中が写ってる。ムカイガワは、犯人を撮ろうとしたんだ。"),
@@ -421,8 +427,8 @@ var NODES=[
   L("グル","このCDが証拠だ。持っていきな。……音楽をこんなことに使うなんて、許せないよ。"),
   L("","【証拠】録音ミックスCDを手に入れた。")]},
  {id:"c3_suzuki",ch:3,loc:"station",person:"suzuki",req:true,lines:[
-  L("スズキさん","事件の夜、駅でヒロナイさんを見たよ。カメラで何か撮ってた。"),
-  L(K,"カメラ……。裏口の方を撮ってたのかもしれない。"),
+  L("スズキさん","この前、駅でアゴリアさんを見たよ。フード被って、カメラを持ってた。"),
+  L(K,"カメラ……。事件の夜も、何か撮ってたのかもしれない。"),
   L("スズキさん","ゴトウがね、カリスマのこと「あいつはバカだけど、嘘はつかない」って言ってたよ。"),
   L(K,"ゴトウちゃんが……！　よし、絶対に解決するぞ！"),
   L(TO,"兄貴、燃えてますね！")]},
@@ -431,23 +437,23 @@ var NODES=[
   L(K,"エナミ、USBの件、頼めるか？"),
   L("エナミ","おう、証拠を突きつけてみろ。見てやるよ。")]},
  {id:"c3_manju",ch:3,loc:"izakaya",person:"manju",lines:[
-  L("マンジュウ","エナミと俺は、アゴリアの夜、ずっと一緒にいたんだ。クラブの後、朝までカラオケでアイドル歌ってた。"),
+  L("マンジュウ","エナミと俺は、アゴリアの夜、ずっと一緒にいたんだ。MANIAC LOVEの後、朝までカラオケでアイドル歌ってた。"),
   L("エナミ","マンジュウの歌、うまかったぞ。……まあ、俺たちにアリバイはあるってことだ。"),
   L(K,"二人とも、ありがとう。正直に話してくれて。")]},
- {id:"c3_hironai",ch:3,loc:"station",person:"hironai",lines:[
-  L("ヒロナイ","カリスマ。お前らは、どこまで掴んでる？"),
-  L(K,"薬の取引を見た人間が、消されてる。犯人はクラブの関係者だ。"),
-  L("ヒロナイ","……いい線だ。だが、証拠がなきゃ、あいつは逃げる。"),
-  L(NA,"兄貴、ヒロナイさん、何か持ってる顔ですよ。")]},
+ {id:"c3_agoria",ch:3,loc:"station",person:"agoria",lines:[
+  L("アゴリア","カリスマ。お前らは、どこまで掴んでる？"),
+  L(K,"薬の取引を見た人間が、消されてる。犯人はMANIAC LOVEの関係者だ。"),
+  L("アゴリア","……いい線だ。だが、証拠がなきゃ、あいつは逃げる。"),
+  L(NA,"兄貴、アゴリアさん、何か持ってる顔ですよ。")]},
  /* ---- 第四章 ---- */
- {id:"c4_hironai",ch:4,loc:"station",person:"hironai",req:true,lines:[
-  L("ヒロナイ","来たな、カリスマ。……俺の弟は、クラブで売られてた薬で死んだ。"),
+ {id:"c4_agoria",ch:4,loc:"station",person:"agoria",req:true,lines:[
+  L("アゴリア","来たな、カリスマ。……俺の弟は、MANIAC LOVEで売られてた薬で死んだ。"),
   L(K,"グルさんから聞いた。だから追ってたんだな。"),
-  L("ヒロナイ","ああ。だが、俺の持ってる証拠は、警察に渡すには弱い。……お前らが本気の証拠を見せてくれたら、俺も全部出す。"),
+  L("アゴリア","ああ。だが、俺の持ってる証拠は、警察に渡すには弱い。……お前らが本気の証拠を見せてくれたら、俺も全部出す。"),
   L(NA,"兄貴、証拠を突きつけましょう！"),
-  L(K,"ああ。ヒロナイ、見てくれ。俺たちが集めたものを。")]},
+  L(K,"ああ。アゴリア、見てくれ。俺たちが集めたものを。")]},
  {id:"c4_shoes",ch:4,loc:"yatagawaHome",spot:"靴箱を調べる",req:true,gives:"shoes",lines:[
-  L("","ヒロナイの情報で、ヤタガワの部屋の前まで来た。玄関先の靴箱に、泥だらけのスニーカーがあった。"),
+  L("","アゴリアの情報で、ヤタガワの部屋の前まで来た。玄関先の靴箱に、泥だらけのスニーカーがあった。"),
   L(TO,"兄貴、この靴、裏口の排水溝みたいな黒い汚れが付いてます！"),
   L(NA,"靴底にガラス片も食い込んでます。裏口の割れた瓶の破片と、同じ色です！"),
   L(K,"事件の夜、ヤタガワは裏口にいた。決定的だ。"),
@@ -461,7 +467,7 @@ var NODES=[
  {id:"c4_goto",ch:4,loc:"matsuya",person:"goto",req:true,lines:[
   L("ゴトウさん","カリスマ……。私、ロッカーの奥で、ヤタガワのバッグを見つけたの。中に、アゴリアの財布が入ってた。"),
   L(K,"なんだって！？　ゴトウちゃん、それは危ない！"),
-  L("ゴトウさん","バッグは今夜、クラブの倉庫に移すってヤタガワが言ってた。私、確かめに行く。"),
+  L("ゴトウさん","バッグは今夜、MANIAC LOVEの倉庫に移すってヤタガワが言ってた。私、確かめに行く。"),
   L(K,"一人で行くな！　俺たちも行く！"),
   L("ゴトウさん","……分かった。じゃあ、倉庫で落ち合おう。……カリスマ、頼りにしてる。"),
   L(NA,"兄貴、ゴトウさんが頼りにしてるって！"),
@@ -469,7 +475,7 @@ var NODES=[
  {id:"c4_enami",ch:4,loc:"izakaya",person:"enami",lines:[
   L("エナミ","カリスマ、顔つきが変わったな。……犯人、ヤタガワだろ。"),
   L(K,"ああ。証拠も揃ってきた。"),
-  L("エナミ","あいつ、クラブで薬を売ってたんだな。音楽好きの顔して、最低だ。……殴る時は呼べよ。"),
+  L("エナミ","あいつ、MANIAC LOVEで薬を売ってたんだな。音楽好きの顔して、最低だ。……殴る時は呼べよ。"),
   L(TO,"エナミさん、頼もしいです！")]},
  {id:"c4_guru",ch:4,loc:"record",person:"guru",lines:[
   L("グル","カリスマ、音楽は人を救うものだ。薬で人を壊す奴は、音楽を語る資格がない。"),
@@ -478,7 +484,7 @@ var NODES=[
   L(K,"はい！　絶対に誘います！")]},
  /* ---- 最終章 ---- */
  {id:"c5_bag",ch:5,loc:"club",spot:"倉庫を調べる",gives:"bag",lines:[
-  L("","クラブの倉庫。棚の奥に、見覚えのあるバッグが隠されていた。"),
+  L("","MANIAC LOVEの倉庫。棚の奥に、見覚えのあるバッグが隠されていた。"),
   L(NA,"兄貴、中にアゴリアさんの財布と、アサオカさんのフィギュアが……！"),
   L(K,"被害者の持ち物だ。ヤタガワが、ここに隠してたんだな。"),
   L("","【証拠】ヤタガワのバッグを手に入れた。")]}
@@ -494,38 +500,38 @@ var PRESENT_EVENTS=[
   L(NA,"兄貴、決定的です！　ヤタガワさんが薬を売ってた証拠です！"),
   L("エナミ","アサオカの野郎、最後にいい仕事しやがったな……。"),
   L("","【証拠】復元した音声を手に入れた。")]},
- {id:"present_hironai_voice",ch:4,person:"hironai",evidence:"voice",req:true,gives:"photo",lines:[
-  L(K,"ヒロナイ、これを聞いてくれ。アサオカが残した録音だ。"),
+ {id:"present_agoria_voice",ch:4,person:"agoria",evidence:"voice",req:true,gives:"photo",lines:[
+  L(K,"アゴリア、これを聞いてくれ。アサオカが残した録音だ。"),
   L("アサオカ","（録音）ヤタガワ、もう売るのやめろよ……。"),
-  L("ヒロナイ","……本気なんだな、お前ら。よし、俺も出す。事件の夜に撮った写真だ。"),
-  L(NA,"裏口で、アゴリアさんと向き合うヤタガワさんが写ってます！　時刻も記録されてます！"),
-  L("ヒロナイ","弟の仇だ。……だが、殺しはしない。法で裁く。そのために、お前らに賭ける。"),
-  L(K,"ありがとう、ヒロナイ。絶対に終わらせる。"),
-  L("","【証拠】ヒロナイの写真を手に入れた。")]}
+  L("アゴリア","……本気なんだな、お前ら。よし、俺も出す。事件の夜、裏口に仕掛けてたカメラの写真だ。"),
+  L(NA,"裏口に立つヤタガワさんが写ってます！　時刻も記録されてます！"),
+  L("アゴリア","弟の仇だ。……だが、殺しはしない。法で裁く。そのために、お前らに賭ける。"),
+  L(K,"ありがとう、アゴリア。絶対に終わらせる。"),
+  L("","【証拠】アゴリアの写真を手に入れた。")]}
 ];
 var REQ={1:["c1_goto","c1_uraguchi","c1_locker","c1_enami","c1_guru"],
- 2:["c2_pc","c2_diary","c2_manju","c2_hironai","c2_yatagawa"],
+ 2:["c2_pc","c2_diary","c2_manju","c2_agoria","c2_yatagawa"],
  3:["c3_phone","c3_goto","present_enami_usb","c3_guru","c3_suzuki"],
- 4:["c4_hironai","present_hironai_voice","c4_shoes","c4_manju","c4_goto"],
+ 4:["c4_agoria","present_agoria_voice","c4_shoes","c4_manju","c4_goto"],
  5:[]};
 var HINTS={
  c1_goto:"松屋でゴトウさんに話を聞こう。アゴリアの最後の様子を知ってるはずだ。",
  c1_uraguchi:"松屋の裏口、事件の現場を調べよう。",
  c1_locker:"松屋のロッカーを調べよう。アゴリアの荷物が残ってるはずだ。",
- c1_enami:"居酒屋「とこ呑み」でエナミに話を聞こう。",
- c1_guru:"レコード屋でグルさんに、リストバンドのことを聞こう。",
+ c1_enami:"さくら食堂でエナミに話を聞こう。",
+ c1_guru:"WAVEでグルさんに、リストバンドのことを聞こう。",
  c2_pc:"アサオカの部屋のパソコン周辺を調べよう。隠し場所はフィギュアの近くかも。",
  c2_diary:"アサオカの部屋の本棚を調べよう。",
  c2_manju:"マンジュウの家に行って、本当のことを聞こう。",
- c2_hironai:"所沢駅に、謎の男ヒロナイがいるはずだ。",
- c2_yatagawa:"クラブでヤタガワに話を聞こう。",
- c3_phone:"クラブの裏路地、ムカイガワが倒れていた場所を調べよう。",
+ c2_agoria:"所沢駅に、行方不明のはずのアゴリアがいるはずだ。",
+ c2_yatagawa:"MANIAC LOVEでヤタガワに話を聞こう。",
+ c3_phone:"MANIAC LOVEの裏路地、ムカイガワが倒れていた場所を調べよう。",
  c3_goto:"松屋でゴトウさんに話を聞こう。",
- present_enami_usb:"居酒屋のエナミに「壊れたUSBメモリ」を突きつけよう。直せるかもしれない。",
- c3_guru:"レコード屋でグルさんに、事件の夜のDJのことを聞こう。",
+ present_enami_usb:"さくら食堂のエナミに「壊れたUSBメモリ」を突きつけよう。直せるかもしれない。",
+ c3_guru:"WAVEでグルさんに、事件の夜のDJのことを聞こう。",
  c3_suzuki:"所沢駅でスズキさんに話を聞こう。",
- c4_hironai:"所沢駅でヒロナイに話を聞こう。",
- present_hironai_voice:"ヒロナイに「復元した音声」を突きつけて、本気を見せよう。",
+ c4_agoria:"所沢駅でアゴリアに話を聞こう。",
+ present_agoria_voice:"アゴリアに「復元した音声」を突きつけて、本気を見せよう。",
  c4_shoes:"ヤタガワの部屋の靴箱を調べよう。",
  c4_manju:"マンジュウの家で話を聞こう。ゴトウさんの様子が気になる。",
  c4_goto:"松屋でゴトウさんに話を聞こう。"
@@ -537,10 +543,10 @@ var GENERIC_TALK={
  enami:[[L("エナミ","カリスマ、お前メタルの良さが分からんのか。あの重低音が魂を揺らすんだよ。"),L(K,"俺は牛めしの湯気で魂が揺れるな。"),L("エナミ","……それはそれで分かる。")]],
  manju:[[L("マンジュウ","このアイドルの新曲、聞いたかい？　……あ、人前で話すのは苦手でね。"),L(NA,"マンジュウさん、俺たちには普通に話せてますよ。"),L("マンジュウ","カリスマたちだからだよ。")]],
  guru:[[L("グル","今日の選曲はダブだ。低音は大地の心臓の音だよ。"),L(K,"グルさんの話、半分くらいしか分からないけど、かっこいいです。")]],
- yatagawa:[[L("ヤタガワ","カリスマさん、今夜もクラブ来ますか？　いい音、回しますよ。"),L(K,"ああ、行くよ。……ヤタガワ、お前、音楽は好きか？"),L("ヤタガワ","……もちろんですよ。")]],
+ yatagawa:[[L("ヤタガワ","カリスマさん、今夜もMANIAC LOVE来ますか？　いい音、回しますよ。"),L(K,"ああ、行くよ。……ヤタガワ、お前、音楽は好きか？"),L("ヤタガワ","……もちろんですよ。")]],
  mukai:[[L("ムカイガワ","俺の今日のコーデ、見てくれよ。完璧だろ？"),L(TO,"中身も完璧になればいいですね！"),L("ムカイガワ","うるさい。")]],
  asaoka:[[L("アサオカ","フン、話しかけるな。……まあ、牛めし奢るなら話してもいいけど。"),L(K,"奢る奢る！　何でも聞かせてくれ！")]],
- hironai:[[L("ヒロナイ","カリスマ、無茶はするな。あいつは追い詰められると何をするか分からん。"),L(K,"分かってる。でも、仲間を守るためだ。")]]
+ agoria:[[L("アゴリア","カリスマ、無茶はするな。あいつは追い詰められると何をするか分からん。"),L(K,"分かってる。でも、仲間を守るためだ。")]]
 };
 var GENERIC_SPOTS={
  matsuya:[{label:"券売機を調べる",lines:[L(K,"券売機……。牛めし並、味噌汁付き。いつものやつだ。"),L(TO,"兄貴、捜査中に注文しないでください！")]},
@@ -548,9 +554,9 @@ var GENERIC_SPOTS={
  uraguchi:[{label:"排水溝を調べる",lines:[L(K,"排水溝……。タレの匂いと、割れた瓶の破片。あの夜の跡だな。")]},
            {label:"ゴミ箱を調べる",lines:[L(TO,"ゴミ箱は空っぽです。……あ、俺の食べかけのプリンがありました。"),L(NA,"トザワ、それは証拠じゃない。")]}],
  station:[{label:"改札を調べる",lines:[L(K,"改札……。終電の後も、人はたくさんいたはずだ。誰か見てないかな。")]},
-          {label:"掲示板を調べる",lines:[L(NA,"クラブのイベントポスターが貼ってあります。ヤタガワさんの名前も……。")]}],
+          {label:"掲示板を調べる",lines:[L(NA,"MANIAC LOVEのイベントポスターが貼ってあります。ヤタガワさんの名前も……。")]}],
  record:[{label:"レコード棚を調べる",lines:[L(K,"うわ、知らないレコードばっかりだ。グルさん、全部聞いたんですか？"),L("グル","全部さ。音楽は海だよ、カリスマ。")]}],
- izakaya:[{label:"カウンターを調べる",lines:[L(TO,"枝豆の殻と、カラオケのリモコン。いつものとこ呑みです。")]}],
+ izakaya:[{label:"カウンターを調べる",lines:[L(TO,"枝豆の殻と、カラオケのリモコン。いつものさくら食堂です。")]}],
  club:[{label:"DJブースを調べる",lines:[L(K,"DJブース……。ここから裏口まで、歩いて5分。30分あれば、往復できるな。")]},
        {label:"フロアを調べる",lines:[L(NA,"兄貴、フロアは真っ暗です。重低音だけが残ってる感じです。")]}],
  asaokaHome:[{label:"フィギュア棚を調べる",lines:[L(TO,"すごい数のフィギュア……。アサオカさん、大事にしてたんですね。")]}],
@@ -564,9 +570,9 @@ var ACCUSE_FAIL={
  enami:[L(K,"犯人はエナミだ！"),L("エナミ","プリンの恨みで殺すかよ。俺はマンジュウとカラオケだっての。"),
   L(TO,"兄貴、エナミさんの歌、うまかったらしいですよ。"),L(K,"……すまん、エナミ。")],
  guru:[L(K,"犯人はグルさんだ！"),L("グル","カリスマ、音楽を愛する者は、人を殺めたりしないよ。"),
-  L(NA,"兄貴、グルさんはずっとレコード屋にいました。"),L(K,"……ごめんなさい、グルさん。")],
- hironai:[L(K,"犯人はヒロナイだ！"),L("ヒロナイ","……俺を疑うのは分かる。だが、俺は弟の仇を追ってるだけだ。"),
-  L(TO,"兄貴、ヒロナイさん、目が真剣です。"),L(K,"……すまん。あんたじゃない気がする。")],
+  L(NA,"兄貴、グルさんはずっとWAVEにいました。"),L(K,"……ごめんなさい、グルさん。")],
+ agoria:[L(K,"犯人はアゴリアだ！"),L("アゴリア","……俺を疑うのは分かる。だが、俺は弟の仇を追ってるだけだ。"),
+  L(TO,"兄貴、アゴリアさん、目が真剣です。"),L(K,"……すまん。あんたじゃない気がする。")],
  goto:[L(K,"犯人はゴトウちゃん……なわけないだろ！"),L("ゴトウさん","当たり前でしょ。バカ。"),
   L(NA,"兄貴、自分で否定しましたね。")],
  suzuki:[L(K,"犯人はスズキさんだ！"),L("スズキさん","は？　ゴトウとずっと一緒だったけど。"),
@@ -578,11 +584,11 @@ var ACCUSE_FAIL={
   L(K,"くそっ……。待ってろ、ヤタガワ。必ず追い詰める。")]
 };
 var FINAL_INTRO=[
- L("","クラブ「NEON地下」倉庫。ゴトウさんが、棚の陰で震えていた。"),
+ L("","MANIAC LOVEの倉庫。ゴトウさんが、棚の陰で震えていた。"),
  L("ゴトウさん","カリスマ……！　来てくれたんだ。"),
  L(K,"ゴトウちゃん、下がってろ。……ヤタガワ、出てこい。"),
  L("ヤタガワ","カリスマさん。……どうして分かったんです？"),
- L(K,"仲間を三人も奪って、平気な顔してDJしてたお前を、俺は許さない。"),
+ L(K,"アゴリアを襲って、アサオカとムカイガワを殺して、平気な顔してDJしてたお前を、俺は許さない。"),
  L("ヤタガワ","証拠は？　俺はずっとDJブースにいた。そうでしょう？"),
  L(K,"その嘘を、今から全部崩す。ナカジマ、トザワ、証拠を出せ！"),
  L(NA,"はい、兄貴！"),L(TO,"任せてください！")
@@ -594,18 +600,18 @@ var QUIZ=[
  {q:"「ずっとDJブースにいた」というアリバイを崩す証拠はどれだ？",answer:"mixcd",
   ok:[L(K,"事件の夜のDJは、この録音ミックスCDが流れてただけだ！　お前は30分、ブースにいなかった！"),
    L("ヤタガワ","グルさん……喋ったのか。")]},
- {q:"事件の夜、裏口でアゴリアと一緒にいた決定的な証拠はどれだ？",answer:"photo",
-  ok:[L(K,"ヒロナイが撮った写真だ！　裏口でアゴリアと向き合う、お前の姿が写ってる！"),
-   L("ヤタガワ","……ヒロナイ。あいつ、ずっと見てたのか。")]}
+ {q:"事件の夜、ヤタガワが裏口にいた決定的な証拠はどれだ？",answer:"photo",
+  ok:[L(K,"アゴリアが仕掛けたカメラの写真だ！　裏口に立つ、お前の姿が写ってる！"),
+   L("ヤタガワ","……アゴリア。あいつ、ずっと見てたのか。")]}
 ];
 var FINAL_END=[
  L("ヤタガワ","……はは。全部、バレてたのか。"),
  L(K,"なんでだ、ヤタガワ。お前、音楽をやりに田舎から出てきたんだろ。"),
- L("ヤタガワ","音楽じゃ食えなかったんですよ。クラブで薬を売れば、金になった。アゴリアはそれをネタに金をゆすってきた。"),
+ L("ヤタガワ","音楽じゃ食えなかったんですよ。MANIAC LOVEで薬を売れば、金になった。アゴリアは弟の仇だって、俺を追ってた。金で黙らせようとしたが、奴は首を縦に振らなかった。"),
  L("ヤタガワ","アサオカは取引を見て、ムカイガワも真似して脅してきた。……止まれなかったんです。もう、止まれなかった。"),
  L(K,"止まる場所は、いくらでもあったはずだ。仲間が、側にいたはずだ。"),
- L("","その時、倉庫の扉が開いた。ヒロナイが、警察を連れて立っていた。"),
- L("ヒロナイ","全部、録音させてもらった。……弟の分まで、償ってもらうぞ、ヤタガワ。"),
+ L("","その時、倉庫の扉が開いた。アゴリアが、警察を連れて立っていた。"),
+ L("アゴリア","全部、録音させてもらった。……弟の分まで、償ってもらうぞ、ヤタガワ。"),
  L("ヤタガワ","……すみませんでした。本当に、すみませんでした。"),
  L("","ヤタガワは連行された。長い夜が、ようやく明けようとしていた。"),
  L("ゴトウさん","カリスマ……ありがとう。助けてくれて。"),
@@ -617,6 +623,8 @@ var FINAL_END=[
  L("エナミ","カリスマ、名探偵の称号やるよ。プリン奢れ。"),
  L("マンジュウ","みんな、賄い作ったよ。今日は特盛だ。"),
  L("グル","今日のBGMは、夜明けにふさわしい曲にしよう。"),
+ L("アゴリア","カリスマ、ありがとうな。……今度、牛めし奢るよ。女の子も紹介する。"),
+ L("ゴトウさん","紹介しなくていい。"),
  L(K,"よし、みんなで食べよう！　……あ、味噌汁こぼした。"),
  L("ゴトウさん","相変わらずドジだね、カリスマ。……ほら、拭いてあげる。"),
  L("","――事件は終わった。所沢の夜に、また音楽が戻ってきた。"),
@@ -628,13 +636,49 @@ var SAVE_KEY="matsuya_tokorozawa_save_v1";
 var state=null, mode="title", scriptQueue=[], scriptDone=null, typing=null, fullText="", lineShown=false;
 var backlog=[], talkCount={}, quizStep=-1, quizActive=false, startAt=0, confirmNew=false;
 function $(id){return document.getElementById(id);}
-function newState(){return{chapter:1,loc:"matsuya",done:{},evidence:[],hints:0,playSec:0,cleared:false};}
-function save(){ if(!state)return; state.playSec+=Math.floor((Date.now()-startAt)/1000); startAt=Date.now();
+function newState(){return{chapter:1,loc:"matsuya",done:{},evidence:[],hints:0,playSec:0,cleared:false,backlog:[],talkCount:{},sound:true};}
+function save(){ if(!state)return;
+ if(startAt)state.playSec+=Math.floor((Date.now()-startAt)/1000); startAt=Date.now();
+ state.backlog=backlog.slice(-200); state.talkCount=talkCount; state.sound=soundOn;
  try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}catch(e){} }
-function loadSave(){ try{var s=localStorage.getItem(SAVE_KEY); return s?JSON.parse(s):null;}catch(e){return null;} }
+function loadSave(){ try{var raw=localStorage.getItem(SAVE_KEY); if(!raw)return null;
+ var s=JSON.parse(raw); if(!s||!CHAPTERS[s.chapter]||!LOCS[s.loc])return null;
+ s.done=s.done||{}; s.evidence=s.evidence||[]; s.hints=s.hints||0; s.playSec=s.playSec||0;
+ s.backlog=s.backlog||[]; s.talkCount=s.talkCount||{};
+ /* 旧バージョンのフラグ名を移行 */
+ var mig={c2_hironai:"c2_agoria",c3_hironai:"c3_agoria",c4_hironai:"c4_agoria",present_hironai_voice:"present_agoria_voice"};
+ Object.keys(mig).forEach(function(k){ if(s.done[k]){s.done[mig[k]]=true; delete s.done[k];} });
+ return s;}catch(e){return null;} }
 function hasEv(id){return state.evidence.indexOf(id)>=0;}
 function giveEv(id){ if(id&&!hasEv(id)){state.evidence.push(id); sfx("ev");} }
 function peopleHere(){ var m=PEOPLE[state.chapter]||{}; return m[state.loc]||[]; }
+/* ---- ドット絵ポートレート ---- */
+var PORTRAITS={"karisma": {"pal": {"H": "#6b3a1f", "O": "#e8730c", "C": "#fff3d6", "A": "#f5a400"}, "rows": [".H..H.HHHH.H..H.", "..HHHHHHHHHHHH..", ".HHHHHHHHHHHHHH.", "..HHHSSSSSSHHH..", "..HHSSSSSSSSHH..", "..HHSSSSSSSSHH..", "..HHSEESSEESHH..", "..HHBSSSSSSBHH..", "..HHSSSSSSSSHH..", "..HHSSMMMMSSHH..", "...HSSSSSSSSH...", "....SSSSSSSS....", "..OOOOOOOOOOOO..", ".OOOOOOOOOOOOOO.", ".OOOOOCCCCOOOOO.", ".OOOOOOOOOOOOOO."]}, "nakajima": {"pal": {"H": "#26262e", "O": "#2e8b6e", "C": "#e8f5ee", "A": "#9fe8c8"}, "rows": ["....HHHHHHHH....", "...HHHHHHHHHH...", "..HHHHHHHHHHHH..", "..HHHSSSSSSHHH..", "..HHSSSSSSSSHH..", "..HHAASSSSAAHH..", "..HHAEEAAEEAHH..", "..HHSSSSSSSSHH..", "..HHSSSSSSSSHH..", "..HHSSSMMSSSHH..", "...SSSSSSSSSS...", "....SSSSSSSS....", "..OOOOOOOOOOOO..", ".OOOOOOOOOOOOOO.", ".OOOOOCCCCOOOOO.", ".OOOOOOOOOOOOOO."]}, "tozawa": {"pal": {"H": "#3a2a1a", "O": "#3a6fd8", "C": "#ffffff", "A": "#f5a400"}, "rows": [".....HHHHHH.....", "....HHHHHHHH....", "...HHHHHHHHHH...", "...HSSSSSSSSH...", "..SSSSSSSSSSSS..", "..SSSSSSSSSSSS..", "..SSEESSSSEESS..", "..SBSSSSSSSSBS..", "..SSSSSSSSSSSS..", "..SSSSMMMMSSSS..", "...SSSSSSSSSS...", "....SSSSSSSS....", "..OOOOOOOOOOOO..", ".OOOOOOOOOOOOOO.", ".OOOOOCCCCOOOOO.", ".OOOOOOOOOOOOOO."]}, "mukai": {"pal": {"H": "#e8c84a", "O": "#b04fd8", "C": "#2a2a3a", "A": "#2a2a3a"}, "rows": ["....HHHHHHHH....", "...HHHHHHHHHH...", "..HHAAAAAAAAHH..", "..HHHSSSSSSHHH..", "..HHSSSSSSSSHH..", "..HHEESSSSEEHH..", "..HHSEESSEESHH..", "..HHSSSSSSSSHW..", "..HHSSSSSSSSHH..", "..HHSSSSMMSSHH..", "..HHSSSSSSSSHH..", "..HHSSSSSSSSHH..", "..HHOOOOOOOOHH..", ".HOOOOOOOOOOOOH.", ".OOOOOCCCCOOOOO.", ".OOOOOOOOOOOOOO."]}, "enami": {"pal": {"H": "#1c1c26", "O": "#26262e", "C": "#8a93a8", "A": "#8a93a8"}, "rows": ["....HHHHHHHH....", "...AAHHHHHHAA...", "..HHHHHHHHHHHH..", ".AHHHSSSSSSHHHA.", ".AHHSSSSSSSSHHA.", ".AHHSSSSSSSSHHA.", ".AHHSEESSEESHHA.", ".AHHSSSSSSSSHHA.", ".AHHSSSSSSSSHHA.", "..HHSSSMMSSSHH..", "..HHSSSSSSSSHH..", "..HHSSSSSSSSHH..", "..HHOOOOOOOOHH..", ".HOOOOOOOOOOOOH.", ".OOOOOCCCCOOOOO.", ".OOOOOOOOOOOOOO."]}, "yatagawa": {"pal": {"H": "#d83a4a", "O": "#8a1f2e", "C": "#1a1a22", "A": "#f5c542"}, "rows": ["......HHHH......", ".....HHHHHH.....", ".....HHHHHH.....", "....HSSSSSSH....", "...SSSSSSSSSS...", "...SEESSSSEES...", "...SEESSSSEES...", "...SSSSSSSSSS...", "...SSSSSSSSSA...", "...SSSSMMSSSS...", "....SSSSSSSS....", "....SSSSSSSS....", "..OOOOOOOOOOOO..", ".OOOOOOOOOOOOOO.", ".OOOOOCCCCOOOOO.", ".OOOOOOOOOOOOOO."]}, "manju": {"pal": {"H": "#8a5a2d", "O": "#c98a2d", "C": "#fff0d6", "A": "#e85d8a", "S": "#eebd92"}, "rows": ["...HHHHHHHHHH...", "..HHHHHHHHHHHH..", ".HHHHHHHHHHHHHH.", ".HHSSSSSSSSSSHH.", ".HHSSSSSSSSSSHH.", ".HHSSSSSSSSSSHH.", ".HHSEESSSSEESHH.", ".HHBSSSSSSSSBHH.", ".HHSSSSSSSSSSHH.", ".HHSSSSMMSSSSHH.", "..HSSSSSSSSSSH..", "....SSSSSSSS....", ".OOOOOOOOOOOOOO.", ".OOOOOOOOOOOOOO.", ".OOOOOCCCCOOOOO.", ".OOOOOOOOOOOOOO."]}, "guru": {"pal": {"H": "#5a4632", "O": "#4d8f3a", "C": "#e8dcc0", "A": "#d8730c"}, "rows": ["....HHHHHHHH....", "...HHHHHHHHHH...", "..AAAAAAAAAAAA..", "..HHSSSSSSSSHH..", "..HHSSSSSSSSHH..", "..HHSSSSSSSSHH..", "..HHEEEEEEEEHH..", "..HHSSSSSSSSHH..", "..HHSSSSSSSSHH..", "..HHHSSMMSSHHH..", "...HHHHHHHHHH...", "....HHHHHHHH....", "..OOOOOOOOOOOO..", ".OOOOOOOOOOOOOO.", ".OOOOOCCCCOOOOO.", ".OOOOOOOOOOOOOO."]}, "goto": {"pal": {"H": "#7a4a2d", "O": "#e85d8a", "C": "#ffffff", "A": "#ff7aa8", "S": "#f7d0b0", "M": "#d84a6e"}, "rows": ["....HHHHHHHH....", "...HHHHHHHHHHAA.", "..HHHHHHHHHHHAA.", "..HHHSSSSSSHHH..", ".HHSSSSSSSSSSHH.", ".HHSSSSSSSSSSHH.", ".HHSEEESSEEESHH.", ".HHBSSSSSSSSBHH.", ".HHSSSSSSSSSSHH.", ".HHSSSSMMSSSSHH.", ".HHSSSSSSSSSSHH.", ".HHSSSSSSSSSSHH.", ".HHOOOOOOOOOOHH.", ".HOOOOOOOOOOOOH.", ".OOOOOCCCCOOOOO.", ".OOOOOOOOOOOOOO."]}, "suzuki": {"pal": {"H": "#2a2a33", "O": "#3a9db8", "C": "#ffffff", "A": "#5db8c9", "S": "#f7d0b0"}, "rows": ["....HHHHHHHH....", "...HHHHHHHHHH...", "..HHHHHHHHHHHH..", "..HHHSSSSSSAHH..", "..HHSSSSSSSSHH..", "..HHSSSSSSSSHH..", "..HHSEESSEESHH..", "..HHSSSSSSSSHH..", "..HHSSSSSSSSHH..", "..HHSSSMMSSSHH..", "..HHHHHHHHHHHH..", "....SSSSSSSS....", "..OOOOOOOOOOOO..", ".OOOOOOOOOOOOOO.", ".OOOOOCCCCOOOOO.", ".OOOOOOOOOOOOOO."]}, "agoria": {"pal": {"H": "#4a2a7a", "O": "#33254f", "C": "#7a4fd8", "A": "#7a4fd8", "S": "#d9a878", "M": "#8a4a3a"}, "rows": ["....AAAAAAAA....", "...AAAAAAAAAA...", "..AAAAAAAAAAAA..", "..AAASSSSSSAAA..", ".AAASSSSSSSSAAA.", ".AAASSSSSSSSAAA.", ".AAASEESSEESAAA.", ".AAASSSSSSSSAAA.", ".AAASSSSSSSSAAA.", ".AAASSSSSSMMAAA.", ".AAASSSSSSSSAAA.", "..AAASSSSSSAAA..", "..OOOOOOOOOOOO..", ".OOOOOOOOOOOOOO.", ".OOOOOCCCCOOOOO.", ".OOOOOOOOOOOOOO."]}, "asaoka": {"pal": {"H": "#2e2620", "O": "#a08a64", "C": "#6e5a3a", "A": "#d8c49a"}, "rows": ["...H.HHHHH.H....", "..HHHHHHHHHHHH..", ".HHHHHHHHHHHHHH.", "..HHHSSSSSSHHH..", "..HHSSSSSSSSHH..", "..HHAASSSSAAHH..", "..HHAEEAAEEAHH..", "..HHSSSSSSSSHH..", "..HHSSSSSSSSHH..", "..HHSSMMMMSSHH..", "...HSSSSSSSSH...", "....SSSSSSSS....", "..OOOOOOOOOOOO..", ".OCOCOCOCOCOCOC.", ".COCOCOCOCOCOCO.", ".OOOOOOOOOOOOOO."]}};
+
+var NAME2ID={}; Object.keys(CHARS).forEach(function(id){NAME2ID[CHARS[id].name]=id;});
+var portraitCache={};
+function portraitSVG(id){
+ if(!PORTRAITS[id])return "";
+ if(portraitCache[id])return portraitCache[id];
+ var p=PORTRAITS[id];
+ var pal={S:"#f2c49b",E:"#241a20",M:"#a84a3a",B:"#f0a0a0",W:"#ffffff"};
+ Object.keys(p.pal).forEach(function(k){pal[k]=p.pal[k];});
+ var out='<svg viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="'+CHARS[id].name+'">'+
+  '<rect width="16" height="16" fill="#171636"/>'+
+  '<rect width="16" height="16" fill="'+CHARS[id].color+'" opacity="0.30"/>';
+ for(var y=0;y<16;y++){var row=p.rows[y],x=0;
+  while(x<16){var ch=row.charAt(x); if(ch==="."){x++;continue;}
+   var x2=x; while(x2<16&&row.charAt(x2)===ch)x2++;
+   out+='<rect x="'+x+'" y="'+y+'" width="'+(x2-x)+'" height="1" fill="'+pal[ch]+'"/>';
+   x=x2;}}
+ out+="</svg>";
+ portraitCache[id]=out; return out;
+}
+function setSpeaker(who){
+ var id=NAME2ID[who];
+ $("speakerFace").innerHTML=id?portraitSVG(id):"";
+}
+
 
 /* ---- シーン描画 ---- */
 function sceneSVG(loc){
@@ -644,7 +688,7 @@ function sceneSVG(loc){
  var extra="";
  if(loc==="station")extra='<rect x="30" y="232" width="500" height="10" fill="#3a3766"/><rect x="60" y="242" width="440" height="6" fill="#555f8a"/>';
  if(loc==="record")extra='<circle cx="470" cy="120" r="34" fill="#111"/><circle cx="470" cy="120" r="12" fill="#4d8f3a"/>';
- if(loc==="izakaya")extra='<circle cx="80" cy="120" r="17" fill="#e85d3a"/><circle cx="480" cy="120" r="17" fill="#e85d3a"/><text x="80" y="126" font-size="15" text-anchor="middle" fill="#fff">酒</text><text x="480" y="126" font-size="15" text-anchor="middle" fill="#fff">酒</text>';
+ if(loc==="izakaya")extra='<circle cx="80" cy="120" r="17" fill="#e85d8a"/><circle cx="480" cy="120" r="17" fill="#e85d8a"/><text x="80" y="126" font-size="15" text-anchor="middle" fill="#fff">桜</text><text x="480" y="126" font-size="15" text-anchor="middle" fill="#fff">桜</text>';
  if(club)extra='<circle cx="280" cy="70" r="26" fill="#cfc9ee"/><path d="M254 70h52M280 44v52" stroke="#8b86b8" stroke-width="2"/><polygon points="120,240 280,90 440,240" fill="#d83ad8" opacity=".13"/>';
  if(loc==="uraguchi")extra='<rect x="430" y="196" width="52" height="52" rx="4" fill="#2c2a55"/><text x="456" y="228" font-size="13" text-anchor="middle" fill="#a49ed0">ゴミ</text>';
  return '<svg viewBox="0 0 560 300" role="img" aria-label="'+L2.name+'">'+
@@ -660,7 +704,7 @@ function renderScene(){
  $("sceneArt").innerHTML=sceneSVG(state.loc);
  var p=peopleHere(), html="";
  p.forEach(function(id){var c=CHARS[id];
-  html+='<button class="person" data-person="'+id+'" aria-label="'+c.name+'に話す"><span class="face" style="background:'+c.color+'">'+c.face+'</span><span class="pname">'+c.name+'</span></button>';});
+  html+='<button class="person" data-person="'+id+'" aria-label="'+c.name+'に話す"><span class="portrait">'+portraitSVG(id)+'</span><span class="pname">'+c.name+'</span></button>';});
  $("people").innerHTML=html;
  var btns=$("people").querySelectorAll(".person");
  for(var i=0;i<btns.length;i++){btns[i].addEventListener("click",function(){ if(mode==="hub")talkTo(this.getAttribute("data-person")); });}
@@ -676,8 +720,9 @@ function nextLine(){
  if(scriptQueue.length===0){ var cb=scriptDone; scriptDone=null; mode="hub"; setCmds(true);
    renderScene(); save(); if(cb)cb(); return; }
  var line=scriptQueue.shift(), who=line[0], text=line[1];
- $("nameplate").textContent=who; fullText=text; lineShown=false;
+ $("nameplate").textContent=who; setSpeaker(who); fullText=text; lineShown=false;
  backlog.push([who,text]); if(backlog.length>400)backlog.shift();
+ save();
  var i=0; $("text").textContent=""; $("nextMark").style.visibility="hidden";
  clearInterval(typing);
  typing=setInterval(function(){ i++; $("text").textContent=text.slice(0,i);
@@ -701,6 +746,7 @@ function checkChapter(){
  state.chapter++; state.loc=(state.chapter===5?"club":"matsuya");
  if(state.chapter===2)state.loc="asaokaHome";
  if(state.chapter===4)state.loc="station";
+ save();
  playScript(endLines.concat(CH_INTRO[state.chapter]),function(){renderScene();save();});
 }
 function finishNode(node){
@@ -734,7 +780,7 @@ function talkTo(personId){
 function cmdTalk(){
  var p=peopleHere();
  if(!p.length){ playScript([L(NA,"兄貴、ここには誰もいませんよ。"),L(TO,"移動して、みんなに話を聞きましょう！")]); return; }
- showSub("誰に話を聞く？",p.map(function(id){return{label:CHARS[id].name,sub:CHARS[id].desc,
+ showSub("誰に話を聞く？",p.map(function(id){return{label:'<span class="sub-face">'+portraitSVG(id)+'</span><span>'+CHARS[id].name+'<small>'+CHARS[id].desc+'</small></span>',
    fn:function(){talkTo(id);}};}));
 }
 function cmdSearch(){
@@ -757,7 +803,7 @@ function cmdPresent(){
  var p=peopleHere();
  if(!p.length){ playScript([L(TO,"兄貴、突きつける相手がいませんよ。")]); return; }
  if(!state.evidence.length){ playScript([L(NA,"兄貴、まだ証拠がありません。調べたり、話を聞いたりしましょう。")]); return; }
- showSub("誰に突きつける？",p.map(function(id){return{label:CHARS[id].name,fn:function(){
+ showSub("誰に突きつける？",p.map(function(id){return{label:'<span class="sub-face">'+portraitSVG(id)+'</span><span>'+CHARS[id].name+'</span>',fn:function(){
    showSub(CHARS[id].name+"に何を見せる？",state.evidence.map(function(ev){return{
      label:EVIDENCE[ev].name,sub:EVIDENCE[ev].desc,fn:function(){presentTo(id,ev);}};}));
  }};}));
@@ -772,7 +818,7 @@ function presentTo(personId,ev){
   guru:[L("グル","ふむ。音楽で言えば、まだイントロだね、カリスマ。")],
   manju:[L("マンジュウ","ひっ……！　お、俺じゃないよ……。"),L(K,"分かってますよ、マンジュウさん。")],
   yatagawa:[L("ヤタガワ","……それが何か？"),L(K,"いや、何でもない。"),L(NA,"兄貴、圧がすごいです……。")],
-  hironai:[L("ヒロナイ","……悪くない。だが、まだ足りない。")],
+  agoria:[L("アゴリア","……悪くない。だが、まだ足りない。")],
   suzuki:[L("スズキさん","へえ。……ゴトウに自慢しなよ。"),L(K,"自慢していいのか！？")]
  };
  playScript(reactions[personId]||[L(CHARS[personId].name,"……それがどうしたんだ？"),L(K,"いや、なんでもない。")]);
@@ -788,8 +834,8 @@ function cmdHint(){
  save();
 }
 function cmdAccuse(){
- var suspects=["manju","enami","guru","hironai","yatagawa","goto","suzuki","mukai"];
- showSub("犯人は誰だ？",suspects.map(function(id){return{label:CHARS[id].name,sub:CHARS[id].desc,
+ var suspects=["manju","enami","guru","agoria","yatagawa","goto","suzuki","mukai"];
+ showSub("犯人は誰だ？",suspects.map(function(id){return{label:'<span class="sub-face">'+portraitSVG(id)+'</span><span>'+CHARS[id].name+'<small>'+CHARS[id].desc+'</small></span>',
   fn:function(){accuse(id);}};}));
 }
 function accuse(id){
@@ -798,13 +844,13 @@ function accuse(id){
  quizStep=0;
  playScript(FINAL_INTRO,function(){askQuiz();});
 }
-function askQuiz(){
+function askQuiz(reShow){
  if(quizStep>=QUIZ.length){ quizActive=false; playScript(FINAL_END,function(){showEnding();}); return; }
  var q=QUIZ[quizStep];
  quizActive=true; mode="script"; setCmds(false);
- $("nameplate").textContent=K; $("text").textContent=q.q; fullText=q.q; lineShown=true;
+ $("nameplate").textContent=K; setSpeaker(K); $("text").textContent=q.q; fullText=q.q; lineShown=true;
  $("nextMark").style.visibility="hidden";
- backlog.push([K,q.q]);
+ if(!reShow){backlog.push([K,q.q]); save();}
  showSub("証拠を選べ！",state.evidence.map(function(ev){return{
    label:EVIDENCE[ev].name,sub:EVIDENCE[ev].desc,fn:function(){
      quizActive=false;
@@ -842,16 +888,16 @@ function cmdNote(tab){
    var left=Object.keys(EVIDENCE).length-state.evidence.length;
    if(left>0)body+="<p>未発見の証拠があと"+left+"個ある。</p>";
  }else if(tab==="people"){
-   var dead={agoria:1}; if(state.chapter>=2)dead.asaoka=1; if(state.chapter>=3)dead.mukai=1;
+   var dead={}; if(state.chapter>=2)dead.asaoka=1; if(state.chapter>=3)dead.mukai=1;
    Object.keys(CHARS).forEach(function(id){var c=CHARS[id];
-     body+='<div class="p-row"><span class="face" style="background:'+c.color+'">'+c.face+'</span><div><b>'+c.name+"</b>"+
+     body+='<div class="p-row"><span class="portrait">'+portraitSVG(id)+'</span><div><b>'+c.name+"</b>"+
      (dead[id]?' <span class="dead">（死亡）</span>':"")+"<p>"+c.desc+"</p></div></div>";});
  }else{
-   var memos=["第一章：アゴリアが松屋の裏口で死亡。金の貸し借りと、クラブのリストバンドが手がかり。",
-    "第二章：アサオカが自宅で死亡。「Yの取引」を見ていた。マンジュウは最後の電話を受け、現場から逃げていた。謎の男ヒロナイが現れた。",
-    "第三章：ムカイガワがクラブ裏で死亡。USBの音声で、ヤタガワが薬を売っていたことが判明。DJのアリバイも崩れた。",
-    "第四章：ヒロナイは弟の仇を追っていた。写真と靴が、ヤタガワを裏口に結びつけた。ゴトウさんがバッグを見つけた。",
-    "最終章：ゴトウさんのSOS。クラブ倉庫で、ヤタガワを追い詰めろ。"];
+   var memos=["第一章：アゴリアが松屋の裏口で襲われ、行方不明に。金の貸し借りと、MANIAC LOVEのリストバンドが手がかり。",
+    "第二章：アサオカが自宅で死亡。「Yの取引」を見ていた。マンジュウは最後の電話を受け、現場から逃げていた。行方不明のアゴリアが、駅に現れた。",
+    "第三章：ムカイガワがMANIAC LOVEの裏で死亡。USBの音声で、ヤタガワが薬を売っていたことが判明。DJのアリバイも崩れた。",
+    "第四章：アゴリアは弟の仇を追っていた。写真と靴が、ヤタガワを裏口に結びつけた。ゴトウさんがバッグを見つけた。",
+    "最終章：ゴトウさんのSOS。MANIAC LOVEの倉庫で、ヤタガワを追い詰めろ。"];
    for(var i=0;i<state.chapter;i++)body+='<div class="ev-card"><p>'+memos[i]+"</p></div>";
  }
  openSheet("証拠・メモ",tabs+body);
@@ -864,15 +910,86 @@ function cmdLog(){
  openSheet("バックログ",html);
  $("sheetBody").scrollTop=$("sheetBody").scrollHeight;
 }
-/* ---- 音 ---- */
-var AC=null,soundOn=true,bgmTimer=null,bgmStep=0;
-function audio(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} }
- if(AC&&AC.state==="suspended")AC.resume(); return AC; }
-function tone(f,t,d,type,g){ if(!soundOn)return; var ac=audio(); if(!ac)return;
+/* ---- 音（離脱→復帰でも消えない対策） ---- */
+var AC=null,master=null,soundOn=true,bgmTimer=null,bgmStep=0;
+var silentEl=null,audioWanted=false,unlockedOnce=false,lastClock=-1,lastClockAt=0;
+function silentWavURI(){
+ /* 0.5秒の無音WAVをその場で作る（iOSの音声セッション維持用ループ） */
+ var rate=8000,n=rate/2,bytes=44+n*2,buf=new ArrayBuffer(bytes),v=new DataView(buf);
+ function wstr(off,str){for(var i=0;i<str.length;i++)v.setUint8(off+i,str.charCodeAt(i));}
+ wstr(0,"RIFF"); v.setUint32(4,bytes-8,true); wstr(8,"WAVE"); wstr(12,"fmt ");
+ v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+ v.setUint32(24,rate,true); v.setUint32(28,rate*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true);
+ wstr(36,"data"); v.setUint32(40,n*2,true);
+ var bin="",u8=new Uint8Array(buf);
+ for(var i=0;i<u8.length;i+=8192)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));
+ return "data:audio/wav;base64,"+btoa(bin);
+}
+function ensureSilentLoop(){
+ if(silentEl)return;
+ try{ silentEl=document.createElement("audio");
+  silentEl.src=silentWavURI(); silentEl.loop=true; silentEl.volume=0.01;
+  silentEl.setAttribute("playsinline",""); silentEl.setAttribute("preload","auto");
+ }catch(e){silentEl=null;}
+}
+function playSilentLoop(){
+ if(!soundOn)return; ensureSilentLoop();
+ if(silentEl&&silentEl.paused){var p=silentEl.play(); if(p&&p.catch)p.catch(function(){});}
+}
+function buildAC(){
+ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;master=null;return null;}
+ master=AC.createGain(); master.gain.value=1; master.connect(AC.destination);
+ lastClock=-1;
+ try{AC.onstatechange=function(){
+   if(AC&&(AC.state==="interrupted"||AC.state==="closed"))rebuildAudio();};}catch(e){}
+ return AC;
+}
+function silentBuffer(){
+ if(!AC||!master)return;
+ try{var b=AC.createBuffer(1,Math.max(1,Math.floor(AC.sampleRate*0.1)),AC.sampleRate);
+  var src=AC.createBufferSource(); src.buffer=b; src.connect(master); src.start(0);}catch(e){}
+}
+function unlockAudio(){
+ audioWanted=true;
+ try{ if(navigator.audioSession)navigator.audioSession.type="playback"; }catch(e){}
+ if(!AC||AC.state==="closed")buildAC();
+ if(AC){
+  if(AC.state!=="running"||!unlockedOnce){
+   var p=AC.resume(); if(p&&p.catch)p.catch(function(){});
+   silentBuffer(); unlockedOnce=true;
+  }
+ }
+ playSilentLoop();
+}
+function rebuildAudio(){
+ var old=AC; AC=null; master=null; unlockedOnce=false;
+ if(old){try{old.close();}catch(e){}}
+ buildAC();
+ if(AC){var p=AC.resume(); if(p&&p.catch)p.catch(function(){}); silentBuffer(); unlockedOnce=true;}
+ playSilentLoop();
+}
+function resumeAudioRetry(){
+ if(!audioWanted)return;
+ unlockAudio();
+ [120,400,1000,2000].forEach(function(ms){setTimeout(function(){
+  if(document.hidden||!audioWanted)return;
+  if(!AC||AC.state==="closed"||AC.state==="interrupted")rebuildAudio();
+  else if(AC.state!=="running"){var p=AC.resume(); if(p&&p.catch)p.catch(function(){}); playSilentLoop();}
+ },ms);});
+}
+/* 時計が止まっていたら作り直す（running表示のまま固まるケース対策） */
+setInterval(function(){
+ if(!AC||document.hidden||AC.state!=="running")return;
+ var now=Date.now();
+ if(AC.currentTime!==lastClock){lastClock=AC.currentTime; lastClockAt=now; return;}
+ if(lastClockAt&&now-lastClockAt>2500){lastClockAt=now; rebuildAudio();}
+},1000);
+function audio(){ unlockAudio(); return AC; }
+function tone(f,t,d,type,g){ if(!soundOn)return; var ac=audio(); if(!ac||!master)return;
  var o=ac.createOscillator(),gn=ac.createGain(); o.type=type||"square"; o.frequency.value=f;
  gn.gain.setValueAtTime(g||0.05,ac.currentTime+t);
  gn.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+t+d);
- o.connect(gn); gn.connect(ac.destination); o.start(ac.currentTime+t); o.stop(ac.currentTime+t+d+0.02); }
+ o.connect(gn); gn.connect(master); o.start(ac.currentTime+t); o.stop(ac.currentTime+t+d+0.02); }
 function sfx(kind){ if(!soundOn)return;
  if(kind==="click")tone(880,0,0.06,"square",0.03);
  if(kind==="move"){tone(520,0,0.08,"square",0.04);tone(780,0.08,0.1,"square",0.04);}
@@ -881,17 +998,44 @@ function sfx(kind){ if(!soundOn)return;
 }
 var BASS=[110,0,110,0,98,0,98,0,87.3,0,87.3,0,98,0,123.5,0];
 var ARP=[440,523,659,523,392,494,587,494,349,440,523,440,392,494,659,784];
-function bgmTick(){ if(!soundOn||mode==="title")return;
- var s=bgmStep%16;
- if(BASS[s])tone(BASS[s],0,0.22,"triangle",0.07);
- tone(ARP[s],0,0.14,"square",0.018);
- bgmStep++; }
-function startBgm(){ if(bgmTimer)return; bgmTimer=setInterval(bgmTick,state&&state.chapter===5?190:240); }
-document.addEventListener("visibilitychange",function(){ if(!document.hidden&&AC)AC.resume(); });
+function bgmTick(){
+ bgmTimer=setTimeout(bgmTick,state&&state.chapter===5?190:240);
+ if(!soundOn||mode==="title"||document.hidden)return;
+ var st=bgmStep%16;
+ if(BASS[st])tone(BASS[st],0,0.22,"triangle",0.07);
+ tone(ARP[st],0,0.14,"square",0.018);
+ bgmStep++;
+}
+function startBgm(){ if(bgmTimer)return; bgmTick(); }
+/* ---- 離脱→復帰時の再同期（操作不能対策） ---- */
+function resyncAfterReturn(){
+ resumeAudioRetry();
+ if(!state||mode==="title")return;
+ renderScene();
+ if(quizActive){ askQuiz(true); return; }
+ if(mode==="script"){
+  if(!lineShown){ clearInterval(typing); $("text").textContent=fullText; lineShown=true;
+   $("nextMark").style.visibility="visible"; }
+  setCmds(false);
+ }else if(mode==="hub"){ setCmds(true); }
+ save();
+}
+document.addEventListener("visibilitychange",function(){
+ if(document.hidden){save();}else{resyncAfterReturn();}
+});
+window.addEventListener("pageshow",resyncAfterReturn);
+window.addEventListener("focus",resyncAfterReturn);
+window.addEventListener("pagehide",function(){save();});
+window.addEventListener("beforeunload",function(){save();});
+/* 戻った後の明示タップでも強制再開 */
+["pointerdown","touchend","keydown"].forEach(function(ev){
+ document.addEventListener(ev,function(){ if(audioWanted)unlockAudio(); },{passive:true});
+});
 /* ---- 画面遷移 ---- */
 function startGame(fresh){
  $("title").hidden=true; $("game").hidden=false; startAt=Date.now(); audio(); startBgm();
- if(fresh){ state=newState(); backlog=[]; talkCount={}; renderScene();
+ $("btnSound").textContent=soundOn?"♪ ON":"♪ OFF";
+ if(fresh){ state=newState(); state.sound=soundOn; backlog=[]; talkCount={}; renderScene(); save();
    playScript(OPENING,function(){renderScene();save();});
  }else{ renderScene();
    playScript([L("","――"+CHAPTERS[state.chapter].title+"。"+LOCS[state.loc].name+"から再開だ。"),
@@ -911,17 +1055,18 @@ $("btnNew").addEventListener("click",function(){ audio();
  try{localStorage.removeItem(SAVE_KEY);}catch(e){}
  startGame(true); });
 $("btnContinue").addEventListener("click",function(){ var s=loadSave(); if(!s)return;
- state=s; backlog=[]; startGame(false); });
+ state=s; backlog=s.backlog||[]; talkCount=s.talkCount||{};
+ soundOn=s.sound!==false; startGame(false); });
 $("btnHow").addEventListener("click",function(){ audio();
  openSheet("あそびかた",
  "<p>コマンドを選んで事件を調べる、推理アドベンチャーです。</p>"+
  "<p><b>はなす</b>：その場所にいる人に話を聞く（顔をタップしてもOK）<br>"+
- "<b>しらべる</b>：現場や物を調べる<br><b>いどう</b>：松屋・駅・レコード屋・居酒屋・クラブなどへ移動<br>"+
+ "<b>しらべる</b>：現場や物を調べる<br><b>いどう</b>：松屋・駅・WAVE・さくら食堂・MANIAC LOVEなどへ移動<br>"+
  "<b>つきつける</b>：証拠を人に見せて反応を引き出す<br>"+
  "<b>証拠・メモ</b>：集めた証拠と人物メモを見る<br>"+
  "<b>ヒント</b>：詰まったら次にやることを教えてもらえる<br>"+
  "<b>犯人を指名</b>：いつでも指名できる。ただし証拠が揃うまでは逃げられる</p>"+
- "<p>文章はタップで進みます。セーブは自動です。</p>"); });
+ "<p>文章はタップで進みます。セーブは自動で、操作のたびに保存されます。ブラウザを閉じても「つづきから」で再開できます。セーブは開いた場所（URL）ごとに別々に残ります。</p>"); });
 $("btnSoundTest").addEventListener("click",function(){ audio(); sfx("test"); });
 $("btnCloseSheet").addEventListener("click",closeSheet);
 $("overlay").addEventListener("click",function(e){ if(e.target===$("overlay"))closeSheet(); });
@@ -929,7 +1074,10 @@ $("textwin").addEventListener("click",advanceText);
 $("btnNote").addEventListener("click",function(){ if(mode==="hub")cmdNote(); });
 $("btnLog").addEventListener("click",cmdLog);
 $("btnSound").addEventListener("click",function(){ soundOn=!soundOn;
- $("btnSound").textContent=soundOn?"♪ ON":"♪ OFF"; if(soundOn){audio();sfx("click");} });
+ $("btnSound").textContent=soundOn?"♪ ON":"♪ OFF";
+ if(soundOn){unlockAudio(); sfx("click");}
+ else if(silentEl){try{silentEl.pause();}catch(e){}}
+ save(); });
 var cmdBtns=document.querySelectorAll(".cmd");
 for(var ci=0;ci<cmdBtns.length;ci++){cmdBtns[ci].addEventListener("click",function(){
  if(mode!=="hub")return; audio(); sfx("click");
